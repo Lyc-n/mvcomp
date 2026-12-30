@@ -1,118 +1,58 @@
-# 🛒 Sistem Kasir Digital (mvcomp)
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Aplikasi Point of Sale (POS) sederhana berbasis PHP dengan pola MVC. Mendukung manajemen produk, transaksi kasir, laporan dasar, autentikasi, dan pembayaran Midtrans Snap (sandbox).
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Persyaratan
+## About Laravel
 
-- PHP >= 8.0 dengan ekstensi `pdo_mysql`
-- Composer
-- MySQL (lokal atau Aiven free)
-- Node.js (opsional, hanya jika mengubah style Tailwind)
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-## Menjalankan lokal dengan `php -S`
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-```bash
-composer install
-cp .env.example .env
-```
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-Isi `.env` untuk lokal:
+## Learning Laravel
 
-```dotenv
-APP_URL=http://localhost:8000
-APP_BASE_PATH=
-BASE_ASSETS=http://localhost:8000/
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_NAME=mvcomp
-DB_USER=root
-DB_PASSWORD=
-DB_SSL=false
-ADMIN_USERNAME=admin
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=admin123
-```
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-Siapkan database kosong bernama `mvcomp`, lalu jalankan:
+In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+
+You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+
+## Agentic Development
+
+Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
 
 ```bash
-php scripts/db-init.php
-php scripts/create-admin.php
-php scripts/seed-products.php
-php -S localhost:8000 -t public public/router.php
+composer require laravel/boost --dev
+
+php artisan boost:install
 ```
 
-Buka `http://localhost:8000`.
+Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
 
-CSS sudah tersedia di `public/css/styles.css`. Jika mengubah `src/app.css`:
+## Contributing
 
-```bash
-npm install
-npm run build
-```
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Menjalankan dengan Docker
+## Code of Conduct
 
-```bash
-docker compose up --build
-```
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-Buka `http://localhost:8000`. Compose akan menjalankan MySQL lokal dan inisialisasi schema + seed otomatis.
+## Security Vulnerabilities
 
-## Deploy ke Render (free tier)
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-1. Push repository ke GitHub.
-2. Render Dashboard → **New → Web Service** → pilih repo → runtime **Docker** → plan **Free**.
-3. Health check path: `/`.
-4. Isi environment variables:
+## License
 
-| Variable | Nilai |
-|---|---|
-| `APP_ENV` | `production` |
-| `APP_URL` | `https://<service>.onrender.com` (opsional, fallback otomatis ke `RENDER_EXTERNAL_URL`) |
-| `APP_BASE_PATH` | kosong |
-| `BASE_ASSETS` | `https://<service>.onrender.com/` (opsional) |
-| `DB_HOST` | host MySQL Aiven |
-| `DB_PORT` | port MySQL Aiven |
-| `DB_NAME` | `mvcomp` |
-| `DB_USER` | user MySQL |
-| `DB_PASSWORD` | password MySQL |
-| `DB_SSL` | `true` |
-| `DB_SSL_CA` | `/var/www/config/ca.pem` |
-| `DB_SSL_VERIFY` | `true` |
-| `ADMIN_USERNAME` | username admin awal |
-| `ADMIN_EMAIL` | email admin awal |
-| `ADMIN_PASSWORD` | password admin awal |
-| `MIDTRANS_SERVER_KEY` | server key Midtrans |
-| `MIDTRANS_CLIENT_KEY` | client key Midtrans |
-| `MIDTRANS_IS_PRODUCTION` | `false` untuk sandbox |
-
-5. Siapkan MySQL Aiven free:
-   - Buat database `mvcomp`.
-   - Izinkan koneksi dari mana saja (Render free memakai IP keluar dinamis).
-   - Unduh CA certificate dan simpan sebagai `config/ca.pem` jika berbeda.
-6. Deploy. Container otomatis membuat tabel, admin awal, dan seed produk saat start.
-
-### Keterbatasan free tier
-
-- Service spin down setelah 15 menit tanpa traffic; request berikutnya butuh ±1 menit.
-- Filesystem ephemeral: gambar produk yang diupload **hilang** saat redeploy/restart/spin-down. Gambar seed tetap ada karena masuk image.
-- Session berbasis file: user logout setelah instance restart.
-- Render free tidak menyediakan MySQL; gunakan MySQL eksternal.
-
-## Struktur singkat
-
-```
-public/          front controller, asset, router php -S
-src/Controllers/ controller aplikasi
-src/Models/      model + auto-create table
-src/App/         config, database, route, helper
-scripts/         init schema, seed, start container
-deploy/php.ini   konfigurasi PHP container
-```
-
-## Keamanan
-
-- Jangan commit `.env`, `env/`, atau `env.zip`.
-- Rotasi kredensial database dan Midtrans yang pernah terekspos.
-- Set secret hanya lewat environment variables Render.
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
